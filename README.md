@@ -75,4 +75,4 @@ Installed as a plugin, the skill is namespaced as `/changelog-generator:changelo
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).

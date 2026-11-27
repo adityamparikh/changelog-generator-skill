@@ -13,7 +13,8 @@
       "source": "./",
       "description": "Claude Code skill for automatically creating user-facing changelogs from git commits",
       "homepage": "https://github.com/adityamparikh/changelog-generator-skill",
-      "repository": "https://github.com/adityamparikh/changelog-generator-skill"
+      "repository": "https://github.com/adityamparikh/changelog-generator-skill",
+      "license": "MIT"
     }
   ]
 }
