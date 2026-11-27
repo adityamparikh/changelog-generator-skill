@@ -30,19 +30,48 @@ Create release notes for version 2.5.0
 Create a changelog for commits since v2.4.0, using my changelog guidelines from CHANGELOG_STYLE.md
 ```
 
-## Installation
+## Install
 
-Add this skill to your Claude Code configuration:
+This skill uses the open [Agent Skills](https://agentskills.io/specification) format (a folder with `SKILL.md`), which all major coding agents read. They just look in different folders.
 
-```bash
-claude mcp add-skill changelog-generator https://github.com/adityamparikh/changelog-generator-skill
-```
+### One command, any agent (recommended)
 
-Or clone into your skills directory:
+[`npx skills`](https://github.com/vercel-labs/skills) (Node 22.20+) detects the agents you have installed and links one copy into each agent's folder:
 
 ```bash
-git clone https://github.com/adityamparikh/changelog-generator-skill.git ~/.claude/skills/changelog-generator
+npx skills add adityamparikh/changelog-generator-skill -g
 ```
+
+Drop `-g` to install into the current project only. Use `-a claude-code -a codex …` to choose agents, and `npx skills update` to pull new versions.
+
+### Manual install with git
+
+Codex, GitHub Copilot (CLI and cloud agent), Cursor, Gemini CLI, Junie, OpenCode, Goose, Amp, Cline, Roo Code and Devin Desktop read the shared `~/.agents/skills/` folder:
+
+```bash
+git clone https://github.com/adityamparikh/changelog-generator-skill ~/.agents/skills/changelog-generator
+```
+
+Claude Code and Kiro don't read `~/.agents/skills/`, so link the same copy into their folders:
+
+```bash
+mkdir -p ~/.claude/skills && ln -s ~/.agents/skills/changelog-generator ~/.claude/skills/changelog-generator
+```
+
+```bash
+mkdir -p ~/.kiro/skills && ln -s ~/.agents/skills/changelog-generator ~/.kiro/skills/changelog-generator
+```
+
+For a single project, clone into the project's `.agents/skills/changelog-generator` folder (or `.claude/skills/changelog-generator` for Claude Code). Update with `git -C ~/.agents/skills/changelog-generator pull`. Keep the folder named `changelog-generator`: VS Code Copilot, Cursor, Kiro, Cline and Roo Code require it to match the skill's `name`.
+
+### Claude Code plugin
+
+```text
+/plugin marketplace add adityamparikh/changelog-generator-skill
+/plugin install changelog-generator@changelog-generator
+```
+
+Installed as a plugin, the skill is namespaced as `/changelog-generator:changelog-generator`.
 
 ## License
 

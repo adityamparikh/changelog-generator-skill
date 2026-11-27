@@ -1,0 +1,19 @@
+{
+  "name": "changelog-generator",
+  "owner": {
+    "name": "Aditya Parikh",
+    "url": "https://github.com/adityamparikh"
+  },
+  "metadata": {
+    "description": "Claude Code skill for automatically creating user-facing changelogs from git commits"
+  },
+  "plugins": [
+    {
+      "name": "changelog-generator",
+      "source": "./",
+      "description": "Claude Code skill for automatically creating user-facing changelogs from git commits",
+      "homepage": "https://github.com/adityamparikh/changelog-generator-skill",
+      "repository": "https://github.com/adityamparikh/changelog-generator-skill"
+    }
+  ]
+}
